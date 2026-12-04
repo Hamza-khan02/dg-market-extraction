@@ -1,0 +1,145 @@
+# TED (Tenders Electronic Daily, EU) - eForms notices: competition (spn), result (ca),
+# contract modification (amd). The page is TED's English viewer, so labels are English
+# while the content is in the notice language (15 languages in the samples).
+family: eu_tedeuropa
+
+static:
+  procurement_method: 1
+  class_at_source: CPV
+
+by_kind:
+  spn: {notice_type: 4}
+  ca: {notice_type: 7}
+  amd: {notice_type: 16}
+
+# PROVISIONAL (inferred from samples) until the client confirms the construction rule.
+identifier:
+  default: [script_name, notice_no, notice_type, notice_url, publish_date, notice_deadline]
+
+form_type_codes:
+  Competition: competition
+  Result: result
+  Contract modification: cont-modif
+  Direct award preannouncement: dir-awa-pre
+  Planning: planning
+  Change: change
+
+contract_type_map:
+  Supplies: Supply
+  Services: Service
+  Works: Works
+
+# eForms procedure-type codes, as stored in type_of_procedure_actual by the samples
+procedure_codes:
+  Open: open
+  Restricted: restricted
+  Negotiated with prior publication of a call for competition / competitive with negotiation: neg-w-call
+  Negotiated without prior call for competition: neg-wo-call
+  Competitive dialogue: comp-dial
+  Innovation partnership: innovation
+  Other single stage procedure: oth-single
+  Other multiple stage procedure: oth-mult
+
+procedure_map:
+  Negotiated without prior call for competition: Negotiated without prior call for competition
+
+# eForms code lists (buyer legal type, main activity) as stored in the samples
+authority_codes:
+  Regional authority: ra
+  Local authority: la
+  Body governed by public law: body-pl
+  Central government authority: cga
+  Regional or local authority: ra
+  Public undertaking: pub-undert
+  Organisation awarding a contract subsidised by a contracting authority: org-sub
+  International organisation: int-org
+  Group of public authorities: grp-p-aut
+  Body governed by public law, controlled by a central government authority: body-pl-cga
+  Body governed by public law, controlled by a local authority: body-pl-la
+  Body governed by public law, controlled by a regional authority: body-pl-ra
+  Public undertaking, controlled by a central government authority: pub-undert-cga
+  Public undertaking, controlled by a local authority: pub-undert-la
+  Public undertaking, controlled by a regional authority: pub-undert-ra
+  Entity with special or exclusive rights: spec-rights-entity
+  Defence contractor: def-cont
+
+activity_codes:
+  General public services: gen-pub
+  Education: education
+  Health: health
+  Housing and community amenities: hc-am
+  Public order and safety: pub-os
+  Defence: defence
+  Economic affairs: econ-aff
+  Environmental protection: env-pro
+  Recreation, culture and religion: rcr
+  Social protection: soc-pro
+  Electricity: electricity
+  Gas and heat: gas-heat
+  Water: water
+  Railway services: rail
+  Urban railway, tramway, trolleybus or bus services: urttb
+  Port-related activities: port
+  Airport-related activities: airport
+  Postal services: post
+
+languages:
+  Bulgarian: BG
+  Croatian: HR
+  Czech: CS
+  Danish: DA
+  Dutch: NL
+  English: EN
+  Estonian: ET
+  Finnish: FI
+  French: FR
+  German: DE
+  Greek: EL
+  Hungarian: HU
+  Irish: GA
+  Italian: IT
+  Latvian: LV
+  Lithuanian: LT
+  Maltese: MT
+  Norwegian: "NO"
+  Polish: PL
+  Portuguese: PT
+  Romanian: RO
+  Slovak: SK
+  Slovenian: SL
+  Spanish: ES
+  Swedish: SV
+
+countries:
+  Austria: AT
+  Belgium: BE
+  Bulgaria: BG
+  Croatia: HR
+  Cyprus: CY
+  Czechia: CZ
+  Denmark: DK
+  Estonia: EE
+  Finland: FI
+  France: FR
+  Germany: DE
+  Greece: GR
+  Hungary: HU
+  Iceland: IS
+  Ireland: IE
+  Italy: IT
+  Latvia: LV
+  Liechtenstein: LI
+  Lithuania: LT
+  Luxembourg: LU
+  Malta: MT
+  Netherlands: NL
+  Norway: "NO"
+  Poland: PL
+  Portugal: PT
+  Romania: RO
+  Slovakia: SK
+  Slovenia: SI
+  Spain: ES
+  Sweden: SE
+  Switzerland: CH
+  United Kingdom: GB

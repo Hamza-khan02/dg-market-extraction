@@ -1,0 +1,63 @@
+# Marchés Online (France) - tender notices (spn) and award notices (ca).
+# Source: client documentation fr_marcheson_spn.pdf / fr_marcheson_ca.pdf + sample records.
+# Three page layouts exist; all share the header
+#   Nouvelle recherche | <title> | Retour à la liste | <buyer> | <title> | <dept> - <town> | Mise en ligne : <date> ...
+# Note: e-mail addresses are masked as "[email protected]" in the stored page, so org_email
+# cannot be taken from notice_text (the client scraper reads it from the RSS/XML feed).
+family: fr_marcheson
+
+static:
+  currency: EUR
+  country: FR
+  main_language: FR
+  procurement_method: 2
+  class_at_source: CPV
+
+customer:
+  org_country: FR
+  org_language: FR
+
+by_kind:
+  spn: {notice_type: 4, document_type_description: "Invitation for Bids/Request for Proposal/Request for bid"}
+  ca: {notice_type: 7, document_type_description: Contract awards}
+
+# PROVISIONAL (inferred from samples) until the client confirms the construction rule.
+identifier:
+  spn: [script_name, notice_no, notice_type, notice_url, publish_date, notice_deadline]
+  ca: [script_name, "notice_no:none", notice_type, publish_date, local_title, publish_date]
+
+# "Type de marché" / page category keyword -> notice_contract_type (first match wins)
+contract_type_keywords:
+  - [travaux, Works]
+  - [fourniture, Supply]
+  - [service, Service]
+  - [etude, Service]
+  - [maîtrise d'oeuvre, Service]
+  - [prestation, Service]
+
+procedure_map:
+  Appel d'offres ouvert: Open
+  Procédure ouverte: Open
+  Appel d'offres restreint: Restricted
+  Procédure restreinte: Restricted
+  Procédure négociée: Negotiated procedure
+  Procédure avec négociation: Negotiated procedure
+  Dialogue compétitif: Competitive dialogue
+
+# PROVISIONAL CPV fallback for pages without a CPV code (the client's category mapping was not
+# supplied). Keyword in category/title/description -> CPV codes. Records using it go to review.
+cpv_keywords:
+  - [impression, ["79000000", "79810000"]]
+  - [nettoyage, ["90910000"]]
+  - [espaces verts, ["77310000"]]
+  - [transport, ["60100000"]]
+  - [électricité, ["45310000"]]
+  - [informatique, ["72000000"]]
+  - [assurance, ["66510000"]]
+  - [restauration, ["55520000"]]
+  - [maîtrise d'oeuvre, ["71000000"]]
+  - [bâtiment, ["45000000", "45310000"]]
+cpv_default:
+  Works: ["45000000"]
+  Supply: ["30000000"]
+  Service: ["79000000"]

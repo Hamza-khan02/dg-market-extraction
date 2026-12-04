@@ -1,0 +1,59 @@
+# IREPS (Indian Railways E-Procurement System) - tender notices.
+# Source: client documentation in_ireps.pdf + sample records.
+# The list page gives number, organisation, closing date and status; everything else
+# (title, items/schedule, publish time, EMD, document cost, eligibility) is in the NIT PDF.
+family: in_ireps
+
+static:
+  currency: INR
+  country: IN
+  main_language: EN
+  procurement_method: 2
+  class_at_source: OTHERS
+
+customer:
+  org_country: IN
+  org_language: EN
+
+by_kind:
+  spn: {notice_type: 4}
+  amd: {notice_type: 16}
+
+# PROVISIONAL (inferred from samples) until the client confirms the construction rule.
+# The samples build it from the publish *date* only (the list page has no time).
+identifier:
+  default: [script_name, notice_no, "= ", notice_type, local_title, "publish_date:date", notice_deadline]
+
+# performance_state = the consignee's state from the NIT item table (matches 46/50 samples).
+# When the consignee row has no state, the railway zone decides. PROVISIONAL: inferred from
+# the samples (the client's own table was not supplied).
+state_by_zone:
+  EAST CENTRAL RLY: Bihar
+  EASTERN RLY: West Bengal
+  ICF: Tamil Nadu
+  N F RLY: Assam
+  NORTH CENTRAL RLY: Uttar Pradesh
+  NORTH EASTERN RLY: Delhi
+  NORTH WESTERN RLY: Rajasthan
+  RCF: Punjab
+  SOUTH EAST CENTRAL RLY: Chhattisgarh
+  SOUTH EASTERN RLY: West Bengal
+  SOUTHERN RLY: Tamil Nadu
+  WESTERN RLY: Maharashtra
+
+# Work area shown on the list page / contract type in the PDF -> notice_contract_type.
+contract_type_map:
+  Goods & Service: Supply
+  Goods: Supply
+  Works: Works
+  Works - General: Works
+  Service: Service
+  Services: Service
+
+# The client assigns CPV codes with its own "AutoCPV" classifier, which is not part of the
+# package. Until it (or the AI step) is connected, a broad default is written and the
+# record is sent to review with reason "cpv_needs_classification".
+cpv_default:
+  Supply: ["34940000"]
+  Works: ["45000000"]
+  Service: ["50220000"]

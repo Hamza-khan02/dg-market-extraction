@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tender-extractor"
+version = "0.1.0"
+description = "Schema-validated tender extraction engine for DGMarket (notice_text + attachments -> GeC JSON)"
+requires-python = ">=3.11"
+dependencies = [
+    "jsonschema>=4.21",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+    "httpx>=0.27",
+    "pdfplumber>=0.11",
+    "pyspellchecker>=0.8",
+    "xlrd>=2.0",
+    "openpyxl>=3.1",
+    "pyyaml>=6.0",
+    "langdetect>=1.0.9",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "xlwt>=1.3"]
+
+[project.scripts]
+tx = "tender_extractor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["gold: needs the client sample package in data/gold", "live: needs network access to the source portals"]

@@ -1,0 +1,47 @@
+# UK Find a Tender service - tender notices (spn) and award/contract notices (ca).
+# Source: client documentation gb_findtenserv_spn.pdf / gb_findtenserv_ca.pdf + sample records.
+# Two page families exist: Procurement Act 2023 notices (UK1..UK17) and the older
+# EU-style forms (F01..F25) with numbered sections (I.1, II.1.2, IV.1.1 ...).
+family: gb_findtenserv
+
+static:
+  currency: GBP
+  country: GB
+  main_language: EN
+  procurement_method: 2
+  class_at_source: CPV
+
+customer:
+  org_country: GB
+  org_language: EN
+
+by_kind:
+  spn: {notice_type: 4}
+  ca: {notice_type: 7, is_lot_default: true}
+
+# PROVISIONAL (inferred from samples) until the client confirms the construction rule.
+identifier:
+  # the samples contain a literal "None" here (an empty field in the client's recipe)
+  spn: [script_name, "= ", notice_no, local_title, "=None", publish_date]
+  ca: [script_name, "= ", notice_no, notice_type, publish_date, local_title, publish_date]
+
+contract_type_map:
+  Services: Service
+  Service: Service
+  Works: Works
+  Goods: Supply
+  Supplies: Supply
+
+# "Procedure type" text -> schema enum (type_of_procedure). Anything else -> "Other".
+procedure_map:
+  Open procedure: Open
+  Open: Open
+  Restricted procedure: Restricted
+  Restricted: Restricted
+  Direct award: Other
+  Award of a contract without prior publication of a call for competition in the cases listed below: Contract award without prior publication
+  Competitive procedure with negotiation: Negotiated with prior publication of a call for competition /   competitive with negotiation
+  Negotiated procedure with prior call for competition: Negotiated with prior publication of a call for competition /   competitive with negotiation
+  Negotiated procedure without prior call for competition: Negotiated without prior call for competition
+  Competitive dialogue: Competitive dialogue
+  Innovation partnership: Innovation partnership

@@ -1,0 +1,5 @@
+# Fallback for a source without its own profile. No rule extractor exists for it, so every
+# record is routed to review ("unknown_source"); the AI step, when enabled, fills what it can.
+family: generic
+static:
+  procurement_method: 2

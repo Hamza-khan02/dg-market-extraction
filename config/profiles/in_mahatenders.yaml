@@ -1,0 +1,57 @@
+# Mahatenders (NIC e-procurement, Maharashtra) - tender notices (spn) and results (ca).
+# Source: client documentation in_mahatenders_spn.pdf / in_mahatenders_ca.pdf + sample records.
+family: in_mahatenders
+
+static:
+  currency: INR
+  country: IN
+  performance_state: Maharashtra
+  main_language: EN
+  procurement_method: 2
+  class_at_source: OTHERS
+
+customer:
+  org_country: IN
+  org_language: EN
+  org_state: Maharashtra
+
+by_kind:
+  spn: {notice_type: 4}
+  amd: {notice_type: 16}
+  ca: {notice_type: 7, document_type_description: Results of Tenders, is_lot_default: true}
+
+# Identifier = these fields concatenated. Reproduces 93/93 sample identifiers.
+# PROVISIONAL until the client confirms the construction rule.
+identifier:
+  spn: [script_name, notice_no, local_title, notice_type, earnest_money_deposit, publish_date, notice_deadline]
+  amd: [script_name, notice_no, local_title, notice_type, earnest_money_deposit, publish_date, notice_deadline]
+  ca: [script_name, notice_no, local_title, notice_type, publish_date]
+
+# "Tender Category" on the page -> notice_contract_type.
+# The samples only fill "Works"; Goods and Services are mapped here as the schema intends.
+contract_type_map:
+  Works: Works
+  Goods: Supply
+  Services: Service
+
+# "Product Category" -> CPV. PROVISIONAL: inferred from the 43 sample notices because the
+# client's category mapping table was not in the package. Replace with the client table.
+cpv_by_category:
+  Civil Works: ["45200000", "71322000"]
+  Civil Works - Roads: ["45233120"]
+  Civil Works - Buildings: ["45215000"]
+  Civil Works - Others: ["45000000"]
+  Electrical Works: ["45310000"]
+  Miscellaneous Works: ["45000000"]
+  Consumables: ["33000000"]
+  Information Technology: ["72222300"]
+  Miscellaneous Services: ["79000000"]
+  Laboratory and scientific equipment: ["38000000"]
+
+# Used when the category is not in the table above (record is then sent to review),
+# and for result pages, which do not show a category.
+cpv_default:
+  Works: ["45000000"]
+  Goods: ["44000000"]
+  Services: ["98300000"]
+  ca: ["45000000", "45230000"]
